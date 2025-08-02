@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motivational Quotes</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="controls">
+    <select id="categorySelect" onchange="filterQuotesByCategory()">
+      <option value="All">All</option>
+      <option value="Success">Success</option>
+      <option value="Inspiration">Inspiration</option>
+      <option value="Study">Study</option>
+    </select>
+
+    <select id="fontSelect" onchange="updateFont()">
+      <option value="Segoe UI">Segoe UI</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+
+    <input type="color" id="colorPicker" onchange="updateColor()" />
+    <input type="file" id="bgUpload" accept="image/*" onchange="setBackground(event)" />
+  </div>
+
+  <div class="quote-box" id="quoteBox">
+    <div class="quote-text" id="quoteText">Loading...</div>
+    <div class="quote-author" id="quoteAuthor">—</div>
+    <div class="buttons">
+      <button onclick="newQuote()">🔁 New Quote</button>
+      <button onclick="saveFavorite()">❤️ Save</button>
+      <button onclick="generateImage()">📸 Generate Image</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
